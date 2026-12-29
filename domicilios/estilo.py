@@ -47,6 +47,8 @@ def aplicar():
 .regua {{text-align: right; font-size: .78rem; color: #46605d; border: 1px solid {TINTA}; border-top: 0;
   padding: 3px 10px; font-variant-numeric: tabular-nums; margin-bottom: 10px}}
 [data-testid="stMetric"] {{border-left: 3px solid {VERDE}; padding: 2px 0 2px 12px}}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{color: #46605d !important; opacity: 1}}
+[data-testid="stPlotlyChart"] text {{font-variant-numeric: tabular-nums}}
 [data-testid="stMetricValue"] {{font-variant-numeric: tabular-nums; font-weight: 600}}
 [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-ficha) {{flex-wrap: wrap}}
 [data-testid="stColumn"]:has(.st-key-ficha) {{flex: 1 1 15rem; min-width: min(100%, 15rem)}}
@@ -60,13 +62,18 @@ def aplicar():
 [data-testid="stTable"] table {{border-top: 2px solid {TINTA}; border-bottom: 2px solid {TINTA}; font-variant-numeric: tabular-nums}}
 [data-testid="stTable"] thead th {{color: {TINTA} !important; font-weight: 600; border-bottom: 1px solid {TINTA} !important}}
 [data-testid="stTable"] th, [data-testid="stTable"] td {{border-left: 0 !important; border-right: 0 !important}}
+[class*="st-key-numeros"] [data-testid="stTable"] :is(td, th):not(:first-child) {{text-align: right !important}}
 .folha h1 {{text-wrap: balance; overflow-wrap: anywhere}}
 .legenda {{display: flex; flex-wrap: wrap; gap: 6px 14px}}
 .legenda span {{white-space: nowrap; font-size: .92rem}}
 .legenda i {{display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px}}
-.pista {{border-top: 4px solid var(--c); padding-top: 12px}}
+/* elementos da mesma linha têm sempre a mesma altura */
+.st-key-pistas {{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem}}
+.st-key-pistas > *, .st-key-pistas [data-testid="stHtml"], .pista {{height: 100%}}
+.pista {{border: 1px solid #bccfca; border-top: 4px solid var(--c); padding: 14px 16px 16px; box-sizing: border-box}}
 .pista b {{font-size: 1.15rem}} .pista p {{margin: 6px 0 0; line-height: 1.5}}
 @media (max-width: 760px) {{
+  .st-key-pistas {{grid-template-columns: 1fr; gap: .75rem}}
   .legenda {{display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr))}}
   .folha .texto {{font-size: 1rem; line-height: 1.4; margin-top: 8px}}
   [data-testid="stColumn"]:has(.st-key-indice) {{order: -1}}
@@ -78,20 +85,29 @@ def aplicar():
 @media (min-width: 769px) {{
   [data-testid="stSidebar"] {{transition: none !important}}
   [data-testid="stMainBlockContainer"] {{padding-inline: clamp(1.5rem, 3vw, 3rem)}}
-  [data-testid="stLayoutWrapper"]:has(> .st-key-atalhos), [data-testid="stLayoutWrapper"]:has(> .st-key-capitulos) {{display: none}}
+  [data-testid="stLayoutWrapper"]:has(> [class*="st-key-atalhos"]), [data-testid="stLayoutWrapper"]:has(> .st-key-capitulos) {{display: none}}
 }}
 @media (max-width: 768px) {{
-  .st-key-atalhos {{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem;
-    border-bottom: 1px solid var(--st-border-color, #b9c5c6); padding-bottom: .5rem}}
-  .st-key-atalhos > div {{width: 100%}}
-  .st-key-atalhos p {{white-space: normal; overflow-wrap: anywhere}}
-  .st-key-atalhos a {{min-height: 2.5rem}}
+  /* atalhos em uma linha só; os capítulos rolam para o lado */
+  [class*="st-key-atalhos"], .st-key-capitulos {{flex-wrap: nowrap !important; gap: .25rem !important; border-bottom: 1px solid #bccfca; padding-bottom: .4rem}}
+  [class*="st-key-atalhos"] {{justify-content: space-between}}
+  [class*="st-key-atalhos"] > div, .st-key-capitulos > div {{flex: 0 0 auto !important; width: auto !important}}
+  .st-key-capitulos {{overflow-x: auto; scrollbar-width: thin}}
+  [class*="st-key-atalhos"] a, .st-key-capitulos a {{min-height: 2.75rem; padding-inline: .6rem}}
+  [class*="st-key-atalhos"] a > span:has(> [data-testid="stIconMaterial"]), .st-key-capitulos a > span:has(> [data-testid="stIconMaterial"]) {{display: none}}
+  .st-key-capitulos > :has(> .st-key-capitulo_atual) {{position: sticky; left: 0; right: 0; z-index: 1}}
+  .st-key-capitulo_atual a {{background: #dcebe7; font-weight: 600}}
+  [class*="st-key-atalhos"] p, .st-key-capitulos p {{white-space: nowrap}}
+  .st-key-atalhos_estudo > :nth-child(3) a {{background: #dcebe7; font-weight: 600}}
 }}
 /* tela estreita: filtros antes do mapa e números em duas colunas */
 @media (max-width: 980px) {{
   [data-testid="stColumn"]:has(.st-key-ficha) {{order: -1}}
-  .st-key-ficha {{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem}}
+  .st-key-ficha {{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch !important}}
   .st-key-ficha > :nth-child(-n+3) {{grid-column: 1 / -1}}
+  .st-key-ficha > :has(> [data-testid="stMetric"]) {{height: auto; align-self: stretch}}
+  .st-key-ficha [data-testid="stMetric"] {{height: 100%; box-sizing: border-box}}
+  .st-key-ficha > :nth-child(n+8) {{grid-column: 1 / -1}}
   .st-key-ficha [data-testid="stMetricValue"] {{font-size: 1.6rem}}
   .st-key-ficha [data-testid="stMetricLabel"] * {{white-space: normal; overflow: visible}}
 }}

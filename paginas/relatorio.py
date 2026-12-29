@@ -8,9 +8,10 @@ from domicilios.tela import mostrar, vizinhas
 cabecalho("Relatório técnico e referências", "Todo o estudo em um documento único, com sumário, listas de tabelas e figuras e referências.", "Estudo técnico")
 
 with st.container(width=900):
-    st.download_button("Baixar o relatório técnico em PDF", (k.RAIZ / "documentos" / "relatorio-tecnico.pdf").read_bytes(),
+    botoes = st.container(horizontal=True)
+    botoes.download_button("Baixar o relatório técnico em PDF", (k.RAIZ / "documentos" / "relatorio-tecnico.pdf").read_bytes(),
                        "relatorio-tecnico-contagem-domicilios.pdf", "application/pdf", type="primary", icon=":material/download:")
-    st.link_button("Ver o código no GitHub", k.CODIGO, icon=":material/code:")
+    botoes.link_button("Ver o código no GitHub", k.CODIGO, icon=":material/code:")
     st.header("Resumo")
     st.write(k.resumo())
     st.markdown(f"**Palavras-chave:** {k.PALAVRAS}")

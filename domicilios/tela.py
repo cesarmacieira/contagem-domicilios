@@ -23,7 +23,8 @@ def mostrar(blocos):
             st.caption(f"Fonte: {b[4]}")
         elif b[0] in ("tab", "quadro"):
             st.markdown(f"**{k.ROTULO[b[0]]} {b[1]} – {b[2]}**")
-            st.table(b[3].set_index(b[3].columns[0]))
+            with st.container(key=f"{'numeros' if b[0] == 'tab' else 'texto'}{b[1]}"):
+                st.table(b[3].set_index(b[3].columns[0]))
             st.caption(f"Fonte: {b[4]}")
         else:
             st.markdown(k.markdown([b]))

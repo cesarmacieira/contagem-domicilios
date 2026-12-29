@@ -21,7 +21,7 @@ def test_painel_abre_em_todas_as_cidades():
     for cidade in CIDADES:
         a.selectbox[0].set_value(cidade).run()
         assert not a.exception, (cidade, a.exception)
-        assert len(a.metric) == 10
+        assert len(a.metric) == 12
 
 
 @pytest.mark.parametrize("pagina", PAGINAS)

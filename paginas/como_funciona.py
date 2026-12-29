@@ -8,7 +8,7 @@ r = k.ler("avaliacao")
 prova, total = r["prova"]["todas"], r["prova"]["todas"]["quadrado_1km"]
 erro = 100 * total["wape"]
 
-cabecalho("Como funciona", "O aplicativo estima quantos domicílios existem em cada quadrado de 200 m. Ele junta três pistas públicas, "
+cabecalho("Como funciona", "O aplicativo estima quantos domicílios existem em cada quadrado de 200&nbsp;m. Ele junta três pistas públicas, "
           "aprende com cidades onde a contagem é conhecida e mede o próprio erro em cidades que não usou para aprender.")
 
 with st.container(width=900):
@@ -16,8 +16,9 @@ with st.container(width=900):
     pistas = (("Construções", "Mapas feitos de imagens de satélite mostram onde há construções, com o tamanho e a altura de cada uma.", VERDE),
               ("Ligações de energia", "O cadastro público das distribuidoras mostra quantas ligações residenciais há em cada poste.", TELHA),
               ("Censo 2010", "A contagem antiga mostra onde já havia casas, prédios e comércio.", CINZA))
-    for col, (nome, texto, cor) in zip(st.columns(3, gap="medium"), pistas):
-        col.html(f'<div class="pista" style="--c:{cor}"><b>{nome}</b><p>{texto}</p></div>')
+    quadro = st.container(key="pistas")
+    for nome, texto, cor in pistas:
+        quadro.html(f'<div class="pista" style="--c:{cor}"><b>{nome}</b><p>{texto}</p></div>')
 
     st.header("Passo a passo")
     st.image(k.RAIZ / "relatorios" / "figuras" / "fluxo.png", width=760)
@@ -34,9 +35,9 @@ with st.container(width=900):
     st.header("Quanto o modelo acerta")
     st.write("Seis cidades ficaram guardadas para uma prova final. O modelo não as usou para aprender nem para ser escolhido.")
     q = st.columns(3)
-    q[0].metric("Erro no total das seis cidades", k.pct(total["erro_total"], True))
-    q[1].metric("Erro típico em 1 km²", k.km(prova))
-    q[2].metric("Domicílios na prova", k.num(total["real"]))
+    q[0].metric("Erro no total das seis cidades", k.pct(total["erro_total"], True), height="stretch")
+    q[1].metric("Erro típico em 1 km²", k.km(prova), height="stretch")
+    q[2].metric("Domicílios na prova", k.num(total["real"]), height="stretch")
     st.info(f"**Como ler o erro típico:** em uma região com 1.000 domicílios por quilômetro quadrado, a diferença típica entre a estimativa e o Censo "
             f"seria de cerca de {round(erro * 10)} domicílios. No total da cidade, erros para mais e para menos se compensam.")
 
@@ -62,6 +63,7 @@ with st.container(width=900):
     st.write("Em bairros de prédios, onde conta menos domicílios do que existem, e na área rural. Veja a página Limitações.")
 
     st.header("Para saber mais")
+    st.page_link("paginas/painel.py", label="Abrir o mapa", icon=":material/map:")
     st.page_link("paginas/metodo.py", label="Método, com as equações", icon=":material/account_tree:")
     st.page_link("paginas/resultados.py", label="Resultados completos", icon=":material/bar_chart:")
     st.page_link("paginas/relatorio.py", label="Relatório técnico em PDF", icon=":material/description:")
