@@ -3,7 +3,7 @@ import streamlit as st
 
 from domicilios import conteudo as k
 from domicilios.estilo import cabecalho
-from domicilios.tela import mostrar, secoes, vizinhas
+from domicilios.tela import mostrar, vizinhas
 
 cabecalho("Relatório técnico e referências", "Todo o estudo em um documento único, com sumário, listas de tabelas e figuras e referências.", "Estudo técnico")
 
@@ -14,7 +14,7 @@ with st.container(width=900):
     st.header("Resumo")
     st.write(k.resumo())
     st.markdown(f"**Palavras-chave:** {k.PALAVRAS}")
-    numero, titulo, blocos = secoes()[8]
+    numero, titulo, blocos = k.secoes()[8]
     st.header(f"{numero} {titulo}")
     mostrar(blocos)
     st.header("Referências")

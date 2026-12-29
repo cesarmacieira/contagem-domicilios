@@ -9,11 +9,6 @@ PAGINAS = [("problema", "Introdução"), ("dados", "Dados e fontes"), ("preparac
            ("relatorio", "Relatório e referências")]
 
 
-@st.cache_data
-def secoes():
-    return k.secoes()
-
-
 def mostrar(blocos):
     for b in blocos:
         if b[0] == "h":
@@ -45,7 +40,7 @@ def vizinhas(n):
 
 
 def secao(n):
-    numero, titulo, blocos = secoes()[n - 1]
+    numero, titulo, blocos = k.secoes()[n - 1]
     cabecalho(f"{numero} {titulo}", rotulo="Estudo técnico")
     texto, lado = st.columns([3, 1], gap="large")
     sub = [b for b in blocos if b[0] == "h"]
