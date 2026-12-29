@@ -51,7 +51,7 @@ def resumo():
         "período de 2010 a 2022, mas não há contagem oficial para conferir os anos posteriores.")
 
 
-PALAVRAS = "Domicílios. Sensoriamento remoto. Ligações de energia elétrica. Censo Demográfico. Aprendizado de máquina."
+PALAVRAS = "domicílios; sensoriamento remoto; ligações de energia elétrica; Censo Demográfico; aprendizado de máquina."
 
 REFERENCIAS = [
     "AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA (Brasil). **Base de Dados Geográfica da Distribuidora – BDGD**. Brasília, DF: ANEEL, 2025. Disponível em: https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd. Acesso em: 28 dez. 2026.",
@@ -113,14 +113,17 @@ def secoes():
     serie = pd.DataFrame([{"Município": k, "2016": num(q["2016"]), "2020": num(q["2020"]), "Censo 2022": num(q["2022"]), "2025": num(q["2025"]),
                            "Variação 2022-2025": pct(q["2025"] / q["2022"] - 1, True), "Origem da mudança": "Datas" if q["metodo"] == "datas" else "Aproximada"}
                           for k, q in sorted(e["series"].items())])
-    nomes = lambda m: ", ".join(sorted(k for k, q in e["series"].items() if q["metodo"] == m))
+
+    def nomes(metodo):
+        *inicio, fim = sorted(k for k, q in e["series"].items() if q["metodo"] == metodo)
+        return f"{', '.join(inicio)} e {fim}"
     ibge = "elaborado pelo autor (2026), com dados do IBGE ([2024?]a)."
     aneel = "elaborado pelo autor (2026), com dados do IBGE ([2024?]a) e da ANEEL (2025)."
 
     s = [
         ("Introdução", [
             ("h", "Problema"),
-            ("p", "O Censo Demográfico conta os domicílios do país, mas só a cada dez anos ou mais. Entre um Censo e outro, bairros surgem, crescem e se verticalizam. Empresas de saneamento, de energia e prefeituras precisam saber onde estão os domicílios para dimensionar redes, planejar a expansão e encontrar áreas sem atendimento."),
+            ("p", "O Censo Demográfico conta os domicílios do país, mas só a cada dez anos ou mais. Entre um Censo e outro, bairros surgem, crescem e se verticalizam. Prefeituras e empresas de saneamento e de energia precisam saber onde estão os domicílios para dimensionar redes, planejar a expansão e encontrar áreas sem atendimento."),
             ("p", "O piloto responde a uma pergunta prática: com dados públicos, é possível estimar quantos domicílios existem em cada parte de uma cidade, com erro conhecido?"),
             ("h", "Objetivos"),
             ("p", "O objetivo geral é estimar o número de domicílios particulares em células de 200 m e medir o erro dessa estimativa com o Censo 2022. Os objetivos específicos são:"),
@@ -130,7 +133,7 @@ def secoes():
                     "estimar a evolução de 2016 a 2025 a partir da contagem de 2022;",
                     "mostrar os resultados em um aplicativo aberto."]),
             ("h", "Abrangência"),
-            ("p", "O estudo usa 43 municípios do estado de São Paulo, todos atendidos pela mesma projeção cartográfica (Quadro 1 e Figura 1). Eles foram divididos em três grupos, com papéis diferentes."),
+            ("p", "O estudo usa 43 municípios do estado de São Paulo, todos cobertos pela mesma projeção cartográfica (Quadro 1 e Figura 1). Eles foram divididos em três grupos, com papéis diferentes."),
             ("quadro", "Grupos de municípios do estudo", pd.DataFrame([
                 ("Aplicativo", "10", "Validação e escolha do modelo; resultados no aplicativo"),
                 ("Treinamento", "27", "Só ensinam o modelo; incluem a capital e cidades com muitos prédios"),
@@ -140,7 +143,7 @@ def secoes():
         ("Dados e fontes", [
             ("p", "Todas as bases são públicas. O Quadro 2 resume o que cada uma traz e como foi usada."),
             ("quadro", "Bases de dados utilizadas", pd.DataFrame([
-                ("Open Buildings 2.5D Temporal (Google Research, [2024?])", "2016 a 2023", "Presença, altura e contagem de construções, estimadas de imagens Sentinel-2", "Entrada do modelo"),
+                ("Open Buildings 2.5D Temporal (Google Research, [2024?])", "2016 a 2023", "Presença, altura e contagem de construções, estimadas a partir de imagens Sentinel-2", "Entrada do modelo"),
                 ("CNEFE do Censo 2022 (IBGE, [2024?]a)", "2022", "Endereços com coordenadas e espécie", "Contagem de referência"),
                 ("Agregados por setores do Censo 2010 (IBGE, 2011)", "2010", "Domicílios e apartamentos por setor", "Entrada do modelo"),
                 ("CNEFE do Censo 2010 (IBGE, [2012?])", "2010", "Endereços, comércios e obras por setor", "Entrada do modelo e conferência da evolução"),
@@ -148,18 +151,18 @@ def secoes():
                 ("BDGD (ANEEL, 2025)", "2022 a 2025", "Ligações de baixa tensão, postes e transformadores", "Entrada do modelo e evolução")],
                 columns=["Base", "Período", "Conteúdo", "Uso"]), PROPRIA),
             ("h", "Mapas de construções"),
-            ("p", "O conjunto Open Buildings 2.5D Temporal traz, para cada ano, a probabilidade de haver construção em cada ponto, a altura estimada e uma contagem fracionada de construções. Os mapas são gerados de imagens Sentinel-2, de 10 m de resolução, por um método descrito por Sirko *et al.* (2023). O piloto lê a versão de 4 m, próxima do detalhe que o mapa realmente oferece."),
+            ("p", "O conjunto Open Buildings 2.5D Temporal traz, para cada ano, a probabilidade de haver construção em cada ponto, a altura estimada e uma contagem fracionada de construções. Os mapas são gerados a partir de imagens Sentinel-2, de 10 m de resolução, por um método descrito por Sirko *et al.* (2023). O piloto lê a versão de 4 m, próxima do detalhe que o mapa realmente oferece."),
             ("h", "Ligações de energia"),
-            ("p", "A BDGD é a base que cada distribuidora entrega à agência reguladora (ANEEL, 2025). Cada ligação de baixa tensão traz a classe de consumo, a situação, a data de conexão, o consumo mensal e o poste e o transformador a que está presa. Foram usadas as bases de sete distribuidoras. A base não identifica o consumidor nem o endereço, e a posição da ligação é a do poste, não a do domicílio."),
+            ("p", "A Base de Dados Geográfica da Distribuidora (BDGD) é o conjunto de dados que cada distribuidora entrega à agência reguladora (ANEEL, 2025). Cada ligação de baixa tensão traz a classe de consumo, a situação, a data de conexão, o consumo mensal e o poste e o transformador a que está vinculada. Foram usadas as bases de sete distribuidoras. A base não identifica o consumidor nem o endereço, e a posição da ligação é a do poste, não a do domicílio."),
             ("h", "Censos Demográficos"),
-            ("p", f"A referência do estudo é o número de domicílios particulares do CNEFE do Censo 2022 (IBGE, [2024?]a). Nos 43 municípios, são {num(soma['domicilios_cnefe'])} domicílios, dos quais {pct(soma['com_coordenada_propria'] / soma['domicilios_cnefe'])} têm coordenada própria e entraram na grade. A contagem inclui domicílios ocupados, vagos e de uso ocasional. O Censo 2010 entra como informação do passado: diz onde já havia domicílios e apartamentos."),
+            ("p", f"A referência do estudo é o número de domicílios particulares do Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE) do Censo 2022 (IBGE, [2024?]a). Nos 43 municípios, são {num(soma['domicilios_cnefe'])} domicílios, dos quais {pct(soma['com_coordenada_propria'] / soma['domicilios_cnefe'])} têm coordenada própria e entraram na grade. A contagem inclui domicílios ocupados, vagos e de uso ocasional. O Censo 2010 entra como informação do passado: diz onde já havia domicílios e apartamentos."),
             ("h", "Licenças de uso"),
             ("p", "Os mapas do Google podem ser usados sob CC BY 4.0 ou ODbL 1.0 e contêm dados Copernicus Sentinel de 2016 a 2023. A BDGD usa a ODbL 1.0, que permite uso comercial com crédito e exige a mesma licença para bases derivadas que se tornem públicas; por isso, as estimativas por célula deste piloto são distribuídas sob a ODbL 1.0. Os arquivos do IBGE são públicos e pedem a citação da fonte. O fundo do mapa no aplicativo é do OpenFreeMap, com dados do OpenStreetMap."),
         ]),
         ("Preparação dos dados", [
             ("p", "A preparação leva todas as bases para a mesma grade: quadrados de 200 m de lado, na projeção UTM 23S. São 575.637 células nos 43 municípios. As etapas são:"),
             ("ol", ["somar, em cada célula, a contagem de construções, a área construída, o volume e a área em sete faixas de altura;",
-                    "corrigir a sobreposição entre blocos vizinhos do mapa, para nenhum ponto contar duas vezes;",
+                    "corrigir a sobreposição entre blocos vizinhos do mapa, para que nenhum ponto seja contado duas vezes;",
                     "contar os domicílios e os apartamentos do Censo 2022 pela coordenada de cada endereço;",
                     "repartir os totais dos setores de 2010 entre as células, na proporção da área construída;",
                     "somar as ligações de energia por célula, com o poste como posição e, sem ele, o transformador;",
@@ -178,25 +181,25 @@ def secoes():
             ("p", "A Figura 2 mostra o caminho dos dados até a estimativa. A ideia central é partir de uma conta simples com as ligações de energia e ensinar os modelos a corrigi-la com os mapas e com o Censo 2010."),
             ("fig", "fluxo", "Etapas do método", PROPRIA),
             ("h", "Repartição das ligações pelas construções"),
-            ("p", "A ligação está registrada no poste, que pode ficar em uma célula diferente da casa que ele atende. Para corrigir isso, cada ligação é distribuída pelas construções em volta, com peso maior para as mais próximas e de maior volume. A técnica é conhecida como mapeamento dasimétrico (Mennis, 2003). Em cada ponto de 20 m, a quantidade repartida é:"),
+            ("p", "A ligação está registrada no poste, que pode ficar em uma célula diferente daquela da casa que ele atende. Para corrigir isso, cada ligação é distribuída pelas construções em volta, com peso maior para as mais próximas e de maior volume. A técnica é conhecida como mapeamento dasimétrico (Mennis, 2003). Em cada ponto de 20 m, a quantidade repartida é:"),
             ("eq", r"R = w \cdot G\left(\frac{P}{G(w)}\right)"),
-            ("p", "em que *P* é o número de ligações no ponto, *w* é o volume ou a área construída e *G* é uma média gaussiana da vizinhança. A conta mantém o total de ligações, salvo na borda do município. São feitas quatro versões, e usa-se a média delas: peso pelo volume com alcance de 30 m e de 60 m, peso pela área construída com 30 m e uma sem peso, só pela distância, com 30 m."),
+            ("p", "em que *P* é o número de ligações no ponto, *w* é o volume ou a área construída e *G* é uma média gaussiana da vizinhança. A conta mantém o total de ligações, salvo na borda do município. São feitas quatro versões, e usa-se a média delas: duas com peso pelo volume, com alcances de 30 m e de 60 m; uma com peso pela área construída, com alcance de 30 m; e uma sem peso, que considera só a distância, também com alcance de 30 m."),
             ("h", "Ponto de partida"),
             ("p", "A primeira conta de domicílios de cada célula é:"),
             ("eq", r"B = R + L_{rural} + 0{,}3\,L_{desligadas} + 0{,}1\,C + 0{,}3"),
-            ("p", "em que *R* são as ligações residenciais repartidas, *L* são as ligações rurais ativas e as residenciais desligadas, e *C* é a contagem de construções. As ligações desligadas entram com peso menor porque parte delas é de domicílios vagos."),
+            ("p", "em que *R* são as ligações residenciais repartidas, *L* são as ligações rurais ativas ou as residenciais desligadas, conforme o índice, e *C* é a contagem de construções. As ligações desligadas entram com peso menor porque parte delas é de domicílios vagos."),
             ("h", "Árvores de decisão"),
-            ("p", "Dois modelos LightGBM (Ke *et al.*, 2017) aprendem a corrigir o ponto de partida. O primeiro usa a distribuição de Poisson, adequada a contagens, e acerta melhor a soma. O segundo minimiza o erro absoluto e acerta melhor a célula típica. Cada um tem 400 árvores de até 31 folhas, e a previsão é a média dos dois. No treinamento, municípios grandes recebem peso proporcionalmente menor, para a capital não dominar o resultado."),
+            ("p", "Dois modelos LightGBM (Ke *et al.*, 2017) aprendem a corrigir o ponto de partida. O primeiro usa a distribuição de Poisson, adequada a contagens, e acerta melhor a soma. O segundo minimiza o erro absoluto e acerta melhor a célula típica. Cada um tem 400 árvores de até 31 folhas, e a previsão é a média dos dois. No treinamento, municípios grandes recebem peso proporcionalmente menor, para que a capital não domine o resultado."),
             ("h", "Rede neural"),
-            ("p", "Uma rede neural convolucional lê o mapa de construções, a posição dos postes e as informações de cada célula. Ela enxerga a forma e a disposição das construções, que as somas por célula perdem. Resume cada célula do mapa em 64 números, junta esse resumo às demais informações e corrige o mesmo ponto de partida. O treinamento soma os erros absolutos em quadrados de 200 m, 600 m e 1 km e usa janelas de 3,2 km de lado. A rede é treinada três vezes, com sorteios diferentes, e usa-se a média."),
+            ("p", "Uma rede neural convolucional lê o mapa de construções, a posição dos postes e as informações de cada célula. Ela enxerga a forma e a disposição das construções, que as somas por célula perdem. A rede resume cada célula do mapa em 64 números, junta esse resumo às demais informações e corrige o mesmo ponto de partida. O treinamento soma os erros absolutos em quadrados de 200 m, 600 m e 1 km e usa janelas de 3,2 km de lado. A rede é treinada três vezes, com sorteios diferentes, e usa-se a média."),
             ("h", "Combinação"),
-            ("p", "A estimativa final é a média simples entre as árvores de decisão e a rede neural. Células sem construção no mapa e sem ligação de energia recebem zero."),
+            ("p", "A estimativa final é a média simples das estimativas das árvores de decisão e da rede neural. Células sem construção no mapa e sem ligação de energia recebem zero."),
             ("h", "Modelo só de satélite"),
             ("p", "Um terceiro modelo LightGBM usa apenas os mapas e o Censo 2010. Ele serve de comparação, mostra o que esperar onde não há dados de energia e apoia a evolução em parte dos municípios."),
             ("h", "Evolução de 2016 a 2025"),
             ("p", "A série parte da contagem de 2022 e soma ou subtrai a mudança estimada. Há duas formas de medir a mudança:"),
-            ("li", [f"**pelas datas das ligações**, em {nomes('datas')}: as distribuidoras EDP e Elektro guardam a data da primeira ligação. Cada ligação nova vale {str(round(e['fator'], 2)).replace('.', ',')} domicílio, fator obtido com o crescimento entre os Censos;",
-                    f"**aproximada**, em {nomes('aproximado')}: as demais distribuidoras refazem a data quando troca o titular. Até 2022, a mudança vem do modelo de satélite; depois, da variação do total de ligações com consumo no município."]),
+            ("li", [f"**pelas datas das ligações**, em {nomes('datas')}: as distribuidoras EDP e Elektro guardam a data da primeira ligação. Cada ligação nova vale {str(round(e['fator'], 2)).replace('.', ',')} domicílio, fator obtido com o crescimento entre os Censos.",
+                    f"**aproximada**, em {nomes('aproximado')}: as demais distribuidoras atualizam a data quando o titular muda. Até 2022, a mudança vem do modelo de satélite; depois, da variação do total de ligações com consumo no município."]),
         ]),
         ("Validação", [
             ("h", "Separação por município"),
@@ -207,7 +210,7 @@ def secoes():
             ("h", "Medidas de erro"),
             ("p", "O **erro no total** compara a soma estimada com a soma do Censo. Erros para mais e para menos se compensam:"),
             ("eq", r"E = \frac{\sum_i \hat{y}_i}{\sum_i y_i} - 1"),
-            ("p", "O **WAPE** soma os erros de cada quadrado, sem compensação, e divide pelo total de domicílios. É a medida principal, porque mostra se os domicílios estão no lugar certo:"),
+            ("p", "O **erro absoluto percentual ponderado** (WAPE, na sigla em inglês) soma os erros de cada quadrado, sem compensação, e divide pelo total de domicílios. É a medida principal, porque mostra se os domicílios estão no lugar certo:"),
             ("eq", r"WAPE = \frac{\sum_i |y_i - \hat{y}_i|}{\sum_i y_i}"),
             ("p", "em que *y* é a contagem do Censo e *ŷ*, a estimativa. O intervalo de 95% foi calculado com mil reamostragens dos quadrados de 1 km. Ele não cobre a diferença entre um município e outro, que pode ser maior."),
         ]),
@@ -233,7 +236,7 @@ def secoes():
                   f"{pct(v[4]['todas']['celula_200m']['wape'])} para {pct(a['celula_200m']['wape'])}."),
             ("tab", "Erro por versão do modelo, nos dez municípios do aplicativo", medidas({**{f"{n}ª": v[n]["todas"] for n in v}, "Final": a}), aneel),
             ("h", "Alternativas testadas"),
-            ("p", "A Tabela 8 reúne o que foi testado na última etapa, inclusive o que não ajudou. O ponto de partida tinha WAPE de 8,07% em 1 km e de 21,89% em 200 m. Métodos diferentes param perto do mesmo erro, sinal de que o limite está nos dados. O valor da última linha difere um pouco do resultado final porque, no teste, a rede foi treinada uma vez, e não três."),
+            ("p", "A Tabela 8 reúne o que foi testado na última etapa, inclusive o que não ajudou. O ponto de partida tinha WAPE de 8,07% em 1 km e de 21,89% em 200 m. Métodos diferentes chegam quase ao mesmo erro, sinal de que o limite está nos dados. O valor da última linha difere um pouco do resultado final porque, no teste, a rede foi treinada uma vez, e não três."),
             ("tab", "Alternativas testadas na última etapa", testes, aneel),
             ("h", "Distribuidora fora do treinamento"),
             ("p", "O cadastro muda de uma distribuidora para outra. Neste teste, todos os municípios de uma distribuidora saíram do treinamento (Tabela 9). Ele foi feito na quarta versão e não foi repetido na final."),
@@ -245,7 +248,7 @@ def secoes():
         ]),
         ("Limitações", [
             ("li", [f"**Prédios são subestimados.** Onde mais de 75% dos domicílios são apartamentos, o erro no total é de {pct(r['verticalizacao']['Mais de 75%']['erro_total'], True)} nos municípios do aplicativo e de {pct(p['verticalizacao']['Mais de 75%']['erro_total'], True)} na prova.",
-                    "**O erro por célula é alto.** A posição da ligação é a do poste, e o Censo também tem imprecisão de coordenada. Use somas de 1 km² ou maiores.",
+                    "**O erro por célula é alto.** A posição da ligação é a do poste, e as coordenadas do Censo também têm imprecisão. Use somas de 1 km² ou maiores.",
                     f"**O resultado depende dos dados da distribuidora.** Sem a BDGD, resta o modelo só de satélite, com WAPE de {km(p['so_satelite'])} em 1 km na prova.",
                     f"**A área rural é mais difícil.** Nela, o WAPE em 1 km foi de {pct(p['todas']['rural']['wape_1km'])} na prova.",
                     "**O Censo 2010 envelhece.** O modelo o usa para reconhecer áreas antigas de prédios, e bairros novos não aparecem nele.",
@@ -262,7 +265,7 @@ def secoes():
             ("h", "Etapas do processamento"),
             ("p", "Cada etapa é um programa, executado nesta ordem (Quadro 4)."),
             ("quadro", "Etapas do processamento", pd.DataFrame([
-                ("1", "01_obter_dados.py", "Baixa as bases do IBGE e da ANEEL"), ("2", "02_extrair_construcoes.py", "Lê os mapas de construções na nuvem e soma por célula"),
+                ("1", "01_obter_dados.py", "Baixa as bases do IBGE e da ANEEL"), ("2", "02_extrair_construcoes.py", "Lê os mapas de construções na nuvem e soma os valores por célula"),
                 ("3", "02b_somar_ligacoes.py", "Soma as ligações de energia por célula"), ("4", "02c_repartir_ligacoes.py", "Reparte as ligações pelas construções"),
                 ("5", "03_preparar_base.py", "Junta tudo em uma linha por célula"), ("6", "03b_treinar_rede.py", "Treina a rede neural, com validação e prova"),
                 ("7", "04_treinar.py", "Treina as árvores, combina os modelos e mede o erro"), ("8", "05_evolucao.py", "Calcula a evolução e grava os dados do aplicativo"),

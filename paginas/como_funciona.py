@@ -13,7 +13,7 @@ cabecalho("Como funciona", "O aplicativo estima quantos domicílios existem em c
 
 with st.container(width=900):
     st.header("As três pistas")
-    pistas = (("Construções", "Mapas feitos de imagens de satélite mostram onde há construção, o tamanho e a altura.", VERDE),
+    pistas = (("Construções", "Mapas feitos de imagens de satélite mostram onde há construções, com o tamanho e a altura de cada uma.", VERDE),
               ("Ligações de energia", "O cadastro público das distribuidoras mostra quantas ligações residenciais há em cada poste.", TELHA),
               ("Censo 2010", "A contagem antiga mostra onde já havia casas, prédios e comércio.", CINZA))
     for col, (nome, texto, cor) in zip(st.columns(3, gap="medium"), pistas):
@@ -26,12 +26,12 @@ with st.container(width=900):
 1. **Dividir a cidade em quadrados de 200 m.** Todas as informações vão para a mesma grade.
 2. **Levar cada ligação até as construções.** O poste fica na rua; a ligação é repartida pelas construções em volta dele.
 3. **Fazer uma primeira conta.** Cada ligação residencial vale cerca de um domicílio.
-4. **Corrigir a conta.** Dois tipos de modelo aprendem onde a primeira conta erra: um olha os números de cada quadrado; o outro, o desenho das construções no mapa.
+4. **Corrigir a conta.** Dois tipos de modelo aprendem onde a primeira conta erra: um analisa os números de cada quadrado; o outro, o desenho das construções no mapa.
 5. **Tirar a média.** Os dois modelos erram de formas diferentes, e a média erra menos.
 6. **Conferir com o Censo 2022.** A estimativa de cada cidade é feita sem ver a contagem dela.
 """)
 
-    st.header("O quanto acerta")
+    st.header("Quanto o modelo acerta")
     st.write("Seis cidades ficaram guardadas para uma prova final. O modelo não as usou para aprender nem para ser escolhido.")
     q = st.columns(3)
     q[0].metric("Erro no total das seis cidades", k.pct(total["erro_total"], True))
@@ -45,13 +45,13 @@ with st.container(width=900):
 | No painel | O que é |
 |---|---|
 | Domicílios no Censo 2022 | Contagem oficial, por endereço |
-| Domicílios em outro ano | A contagem de 2022 mais ou menos a mudança estimada |
-| Erro do modelo em 2022 | O quanto o modelo erra o total da área escolhida sem ver o Censo dela |
+| Domicílios em outro ano | A contagem de 2022, ajustada pela mudança estimada |
+| Erro do modelo em 2022 | Quanto o modelo erra no total da área escolhida, sem ver o Censo dela |
 """)
 
     st.header("Perguntas comuns")
     with st.expander("Se já existe o Censo, para que estimar?"):
-        st.write("O Censo é feito a cada dez anos ou mais. O modelo mostra o que mudou entre um e outro. O Censo 2022 serve para medir se ele é confiável.")
+        st.write("O Censo é feito a cada dez anos ou mais. O modelo mostra o que mudou entre um e outro. O Censo 2022 serve para medir se o modelo é confiável.")
     with st.expander("Posso usar para um endereço ou um quarteirão?"):
         st.write("Não. O erro em um único quadrado é alto. Use somas de 1 km² ou maiores, como um bairro.")
     with st.expander("Domicílio é o mesmo que ligação de energia?"):

@@ -55,7 +55,7 @@ def grafico(altura):
 
 
 if not (RAIZ / "modelos" / "celulas.parquet").exists():
-    st.error("Dados não encontrados em modelos/celulas.parquet. Rode as etapas 1 a 4 descritas no README.")
+    st.error("Dados não encontrados em modelos/celulas.parquet. Execute as etapas descritas no README.")
     st.stop()
 dados, rel, antes, evo = carregar()
 anos = sorted(int(k[1:]) for k in dados.columns if k[0] == "p" and k[1:].isdigit())
@@ -76,7 +76,7 @@ t = t.assign(estimado=t[f"p{fim}"], variacao=t[f"p{fim}"] - t[f"p{ini}"], difere
 
 est22, censo = t.estimativa_2022.sum(), t.domicilios.sum()
 ficha.metric(f"Domicílios em {fim}", num(t.estimado.sum()),
-            help="Contagem real do Censo 2022 mais a mudança estimada desde então (ou menos, para trás).")
+            help="Contagem real do Censo 2022, ajustada pela mudança estimada até o ano escolhido.")
 ficha.metric(f"Variação estimada {ini} a {fim}", num(t.variacao.sum()) if ini != fim else "-",
             pct(t.variacao.sum() / t[f"p{ini}"].sum(), True) if ini != fim else None)
 ficha.metric("Domicílios no Censo 2022", num(censo))
@@ -135,12 +135,12 @@ with evolucao:
                 f"crescimento real de 2010 a 2022 em {len(evo['cidades'])} cidades: a diferença média foi de "
                 f"{num1(evo['erro_medio_pontos'])} pontos percentuais em 12 anos. Não há Censo para conferir os anos depois de 2022.")
     else:
-        st.warning("A série parte da contagem real do Censo 2022, mas nesta cidade a mudança é aproximada: a distribuidora refaz a data da "
-                   "ligação quando troca o titular. Até 2022 ela vem do satélite e, depois, do total de ligações com consumo.")
+        st.warning("A série parte da contagem real do Censo 2022, mas nesta cidade a mudança é aproximada: a distribuidora atualiza a data da "
+                   "ligação quando o titular muda. Até 2022, a mudança vem do satélite e, depois, do total de ligações com consumo.")
     st.dataframe(pd.DataFrame({"Ano": anos, "Domicílios": [num(x) for x in serie]}), hide_index=True)
 
 with comparacao:
-    st.write(f"Todas as cidades do aplicativo, área toda, de {ini} a {fim}.")
+    st.write(f"Todas as cidades do aplicativo, com a área toda, de {ini} a {fim}.")
     g = dados.groupby("municipio")[[f"p{x}" for x in anos] + ["domicilios", "estimativa_2022"]].sum()
     g["cresce"] = g[f"p{fim}"] / g[f"p{ini}"] - 1
     g = g.sort_values("cresce")
@@ -182,7 +182,7 @@ with qualidade:
                                 "Erro só com satélite": pct(antes["verticalizacao"][n]["erro_total"], True),
                                 "Erro atual": pct(r["erro_total"], True)} for n, r in rel["verticalizacao"].items()]), hide_index=True)
     st.subheader("Prova em cidades nunca usadas")
-    st.write("Seis cidades ficaram fora do treino da avaliação e de todas as escolhas do modelo. É a melhor medida do que esperar em uma cidade nova.")
+    st.write("Seis cidades ficaram fora do treinamento usado na avaliação e de todas as escolhas do modelo. É a melhor medida do que esperar em uma cidade nova.")
     p = rel["prova"]
     q1 = st.columns(4)
     q1[0].metric("Erro no total das 6 cidades", pct(p["todas"]["celula_200m"]["erro_total"], True))
@@ -199,4 +199,4 @@ with qualidade:
         st.dataframe(pd.DataFrame({"Cidade": q.Cidade, "Censo 2022": q.real.map(num), "Estimado": q.previsto.map(num),
                                    "Erro só com satélite": [pct(antes["cidades"][n]["celula_200m"]["erro_total"], True) for n in q.Cidade],
                                    "Erro atual": q.modelo.map(lambda x: pct(x, True)), "Erro típico em 1 km²": q.km.map(pct)}), hide_index=True)
-    st.caption("As medidas usam só células inteiras dentro do município, por isso os totais diferem um pouco dos números ao lado do mapa.")
+    st.caption("As medidas usam só células inteiras dentro do município; por isso, os totais diferem um pouco dos números ao lado do mapa.")

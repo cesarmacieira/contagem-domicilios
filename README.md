@@ -8,7 +8,7 @@ Relatório técnico em PDF: [documentos/relatorio-tecnico.pdf](documentos/relato
 
 Contar domicílios entre dois Censos é necessário para planejar serviços como água, esgoto e energia. Este relatório descreve um piloto que estima quantos domicílios existem em cada quadrado de 200 m, com dados públicos: mapas anuais de construções obtidos de imagens de satélite, ligações de energia elétrica e Censos Demográficos. A estimativa é a média de modelos de árvores de decisão e de uma rede neural convolucional. O treinamento e a avaliação usaram 43 municípios do estado de São Paulo, com o Censo 2022 como referência. Em seis municípios reservados para a prova final, o erro absoluto percentual ponderado foi de 8,4% em quadrados de 1 km (intervalo de 95%: 7,8% a 9,2%), e o erro no total foi de +0,5%. Só com imagens de satélite, o erro em 1 km foi de 18,2%. Nos dez municípios do aplicativo, o erro em 1 km foi de 7,5%. A principal limitação está nas áreas com predomínio de apartamentos, em que a estimativa fica cerca de 16% abaixo do Censo. A evolução de 2016 a 2025 foi estimada a partir da contagem de 2022; o método foi conferido em 22 municípios para o período de 2010 a 2022, mas não há contagem oficial para conferir os anos posteriores.
 
-**Palavras-chave:** Domicílios. Sensoriamento remoto. Ligações de energia elétrica. Censo Demográfico. Aprendizado de máquina.
+**Palavras-chave:** domicílios; sensoriamento remoto; ligações de energia elétrica; Censo Demográfico; aprendizado de máquina.
 
 ## Sumário
 
@@ -27,7 +27,7 @@ Contar domicílios entre dois Censos é necessário para planejar serviços como
 
 ### 1.1 Problema
 
-O Censo Demográfico conta os domicílios do país, mas só a cada dez anos ou mais. Entre um Censo e outro, bairros surgem, crescem e se verticalizam. Empresas de saneamento, de energia e prefeituras precisam saber onde estão os domicílios para dimensionar redes, planejar a expansão e encontrar áreas sem atendimento.
+O Censo Demográfico conta os domicílios do país, mas só a cada dez anos ou mais. Entre um Censo e outro, bairros surgem, crescem e se verticalizam. Prefeituras e empresas de saneamento e de energia precisam saber onde estão os domicílios para dimensionar redes, planejar a expansão e encontrar áreas sem atendimento.
 
 O piloto responde a uma pergunta prática: com dados públicos, é possível estimar quantos domicílios existem em cada parte de uma cidade, com erro conhecido?
 
@@ -43,7 +43,7 @@ O objetivo geral é estimar o número de domicílios particulares em células de
 
 ### 1.3 Abrangência
 
-O estudo usa 43 municípios do estado de São Paulo, todos atendidos pela mesma projeção cartográfica (Quadro 1 e Figura 1). Eles foram divididos em três grupos, com papéis diferentes.
+O estudo usa 43 municípios do estado de São Paulo, todos cobertos pela mesma projeção cartográfica (Quadro 1 e Figura 1). Eles foram divididos em três grupos, com papéis diferentes.
 
 **Quadro 1 – Grupos de municípios do estudo**
 
@@ -69,7 +69,7 @@ Todas as bases são públicas. O Quadro 2 resume o que cada uma traz e como foi 
 
 | Base | Período | Conteúdo | Uso |
 |---|---|---|---|
-| Open Buildings 2.5D Temporal (Google Research, [2024?]) | 2016 a 2023 | Presença, altura e contagem de construções, estimadas de imagens Sentinel-2 | Entrada do modelo |
+| Open Buildings 2.5D Temporal (Google Research, [2024?]) | 2016 a 2023 | Presença, altura e contagem de construções, estimadas a partir de imagens Sentinel-2 | Entrada do modelo |
 | CNEFE do Censo 2022 (IBGE, [2024?]a) | 2022 | Endereços com coordenadas e espécie | Contagem de referência |
 | Agregados por setores do Censo 2010 (IBGE, 2011) | 2010 | Domicílios e apartamentos por setor | Entrada do modelo |
 | CNEFE do Censo 2010 (IBGE, [2012?]) | 2010 | Endereços, comércios e obras por setor | Entrada do modelo e conferência da evolução |
@@ -80,15 +80,15 @@ Fonte: elaborado pelo autor (2026).
 
 ### 2.1 Mapas de construções
 
-O conjunto Open Buildings 2.5D Temporal traz, para cada ano, a probabilidade de haver construção em cada ponto, a altura estimada e uma contagem fracionada de construções. Os mapas são gerados de imagens Sentinel-2, de 10 m de resolução, por um método descrito por Sirko *et al.* (2023). O piloto lê a versão de 4 m, próxima do detalhe que o mapa realmente oferece.
+O conjunto Open Buildings 2.5D Temporal traz, para cada ano, a probabilidade de haver construção em cada ponto, a altura estimada e uma contagem fracionada de construções. Os mapas são gerados a partir de imagens Sentinel-2, de 10 m de resolução, por um método descrito por Sirko *et al.* (2023). O piloto lê a versão de 4 m, próxima do detalhe que o mapa realmente oferece.
 
 ### 2.2 Ligações de energia
 
-A BDGD é a base que cada distribuidora entrega à agência reguladora (ANEEL, 2025). Cada ligação de baixa tensão traz a classe de consumo, a situação, a data de conexão, o consumo mensal e o poste e o transformador a que está presa. Foram usadas as bases de sete distribuidoras. A base não identifica o consumidor nem o endereço, e a posição da ligação é a do poste, não a do domicílio.
+A Base de Dados Geográfica da Distribuidora (BDGD) é o conjunto de dados que cada distribuidora entrega à agência reguladora (ANEEL, 2025). Cada ligação de baixa tensão traz a classe de consumo, a situação, a data de conexão, o consumo mensal e o poste e o transformador a que está vinculada. Foram usadas as bases de sete distribuidoras. A base não identifica o consumidor nem o endereço, e a posição da ligação é a do poste, não a do domicílio.
 
 ### 2.3 Censos Demográficos
 
-A referência do estudo é o número de domicílios particulares do CNEFE do Censo 2022 (IBGE, [2024?]a). Nos 43 municípios, são 10.992.566 domicílios, dos quais 99,3% têm coordenada própria e entraram na grade. A contagem inclui domicílios ocupados, vagos e de uso ocasional. O Censo 2010 entra como informação do passado: diz onde já havia domicílios e apartamentos.
+A referência do estudo é o número de domicílios particulares do Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE) do Censo 2022 (IBGE, [2024?]a). Nos 43 municípios, são 10.992.566 domicílios, dos quais 99,3% têm coordenada própria e entraram na grade. A contagem inclui domicílios ocupados, vagos e de uso ocasional. O Censo 2010 entra como informação do passado: diz onde já havia domicílios e apartamentos.
 
 ### 2.4 Licenças de uso
 
@@ -99,7 +99,7 @@ Os mapas do Google podem ser usados sob CC BY 4.0 ou ODbL 1.0 e contêm dados Co
 A preparação leva todas as bases para a mesma grade: quadrados de 200 m de lado, na projeção UTM 23S. São 575.637 células nos 43 municípios. As etapas são:
 
 1. somar, em cada célula, a contagem de construções, a área construída, o volume e a área em sete faixas de altura;
-2. corrigir a sobreposição entre blocos vizinhos do mapa, para nenhum ponto contar duas vezes;
+2. corrigir a sobreposição entre blocos vizinhos do mapa, para que nenhum ponto seja contado duas vezes;
 3. contar os domicílios e os apartamentos do Censo 2022 pela coordenada de cada endereço;
 4. repartir os totais dos setores de 2010 entre as células, na proporção da área construída;
 5. somar as ligações de energia por célula, com o poste como posição e, sem ele, o transformador;
@@ -134,13 +134,13 @@ Fonte: elaborado pelo autor (2026).
 
 ### 4.1 Repartição das ligações pelas construções
 
-A ligação está registrada no poste, que pode ficar em uma célula diferente da casa que ele atende. Para corrigir isso, cada ligação é distribuída pelas construções em volta, com peso maior para as mais próximas e de maior volume. A técnica é conhecida como mapeamento dasimétrico (Mennis, 2003). Em cada ponto de 20 m, a quantidade repartida é:
+A ligação está registrada no poste, que pode ficar em uma célula diferente daquela da casa que ele atende. Para corrigir isso, cada ligação é distribuída pelas construções em volta, com peso maior para as mais próximas e de maior volume. A técnica é conhecida como mapeamento dasimétrico (Mennis, 2003). Em cada ponto de 20 m, a quantidade repartida é:
 
 $$
 R = w \cdot G\left(\frac{P}{G(w)}\right) \qquad (1)
 $$
 
-em que *P* é o número de ligações no ponto, *w* é o volume ou a área construída e *G* é uma média gaussiana da vizinhança. A conta mantém o total de ligações, salvo na borda do município. São feitas quatro versões, e usa-se a média delas: peso pelo volume com alcance de 30 m e de 60 m, peso pela área construída com 30 m e uma sem peso, só pela distância, com 30 m.
+em que *P* é o número de ligações no ponto, *w* é o volume ou a área construída e *G* é uma média gaussiana da vizinhança. A conta mantém o total de ligações, salvo na borda do município. São feitas quatro versões, e usa-se a média delas: duas com peso pelo volume, com alcances de 30 m e de 60 m; uma com peso pela área construída, com alcance de 30 m; e uma sem peso, que considera só a distância, também com alcance de 30 m.
 
 ### 4.2 Ponto de partida
 
@@ -150,19 +150,19 @@ $$
 B = R + L_{rural} + 0{,}3\,L_{desligadas} + 0{,}1\,C + 0{,}3 \qquad (2)
 $$
 
-em que *R* são as ligações residenciais repartidas, *L* são as ligações rurais ativas e as residenciais desligadas, e *C* é a contagem de construções. As ligações desligadas entram com peso menor porque parte delas é de domicílios vagos.
+em que *R* são as ligações residenciais repartidas, *L* são as ligações rurais ativas ou as residenciais desligadas, conforme o índice, e *C* é a contagem de construções. As ligações desligadas entram com peso menor porque parte delas é de domicílios vagos.
 
 ### 4.3 Árvores de decisão
 
-Dois modelos LightGBM (Ke *et al.*, 2017) aprendem a corrigir o ponto de partida. O primeiro usa a distribuição de Poisson, adequada a contagens, e acerta melhor a soma. O segundo minimiza o erro absoluto e acerta melhor a célula típica. Cada um tem 400 árvores de até 31 folhas, e a previsão é a média dos dois. No treinamento, municípios grandes recebem peso proporcionalmente menor, para a capital não dominar o resultado.
+Dois modelos LightGBM (Ke *et al.*, 2017) aprendem a corrigir o ponto de partida. O primeiro usa a distribuição de Poisson, adequada a contagens, e acerta melhor a soma. O segundo minimiza o erro absoluto e acerta melhor a célula típica. Cada um tem 400 árvores de até 31 folhas, e a previsão é a média dos dois. No treinamento, municípios grandes recebem peso proporcionalmente menor, para que a capital não domine o resultado.
 
 ### 4.4 Rede neural
 
-Uma rede neural convolucional lê o mapa de construções, a posição dos postes e as informações de cada célula. Ela enxerga a forma e a disposição das construções, que as somas por célula perdem. Resume cada célula do mapa em 64 números, junta esse resumo às demais informações e corrige o mesmo ponto de partida. O treinamento soma os erros absolutos em quadrados de 200 m, 600 m e 1 km e usa janelas de 3,2 km de lado. A rede é treinada três vezes, com sorteios diferentes, e usa-se a média.
+Uma rede neural convolucional lê o mapa de construções, a posição dos postes e as informações de cada célula. Ela enxerga a forma e a disposição das construções, que as somas por célula perdem. A rede resume cada célula do mapa em 64 números, junta esse resumo às demais informações e corrige o mesmo ponto de partida. O treinamento soma os erros absolutos em quadrados de 200 m, 600 m e 1 km e usa janelas de 3,2 km de lado. A rede é treinada três vezes, com sorteios diferentes, e usa-se a média.
 
 ### 4.5 Combinação
 
-A estimativa final é a média simples entre as árvores de decisão e a rede neural. Células sem construção no mapa e sem ligação de energia recebem zero.
+A estimativa final é a média simples das estimativas das árvores de decisão e da rede neural. Células sem construção no mapa e sem ligação de energia recebem zero.
 
 ### 4.6 Modelo só de satélite
 
@@ -172,8 +172,8 @@ Um terceiro modelo LightGBM usa apenas os mapas e o Censo 2010. Ele serve de com
 
 A série parte da contagem de 2022 e soma ou subtrai a mudança estimada. Há duas formas de medir a mudança:
 
-- **pelas datas das ligações**, em Caraguatatuba, Caçapava, Pindamonhangaba, Registro, São José dos Campos, Taubaté: as distribuidoras EDP e Elektro guardam a data da primeira ligação. Cada ligação nova vale 0,84 domicílio, fator obtido com o crescimento entre os Censos;
-- **aproximada**, em Bragança Paulista, Cotia, Franca, Ibiúna: as demais distribuidoras refazem a data quando troca o titular. Até 2022, a mudança vem do modelo de satélite; depois, da variação do total de ligações com consumo no município.
+- **pelas datas das ligações**, em Caraguatatuba, Caçapava, Pindamonhangaba, Registro, São José dos Campos e Taubaté: as distribuidoras EDP e Elektro guardam a data da primeira ligação. Cada ligação nova vale 0,84 domicílio, fator obtido com o crescimento entre os Censos.
+- **aproximada**, em Bragança Paulista, Cotia, Franca e Ibiúna: as demais distribuidoras atualizam a data quando o titular muda. Até 2022, a mudança vem do modelo de satélite; depois, da variação do total de ligações com consumo no município.
 
 ## 5 Validação
 
@@ -194,7 +194,7 @@ $$
 E = \frac{\sum_i \hat{y}_i}{\sum_i y_i} - 1 \qquad (3)
 $$
 
-O **WAPE** soma os erros de cada quadrado, sem compensação, e divide pelo total de domicílios. É a medida principal, porque mostra se os domicílios estão no lugar certo:
+O **erro absoluto percentual ponderado** (WAPE, na sigla em inglês) soma os erros de cada quadrado, sem compensação, e divide pelo total de domicílios. É a medida principal, porque mostra se os domicílios estão no lugar certo:
 
 $$
 WAPE = \frac{\sum_i |y_i - \hat{y}_i|}{\sum_i y_i} \qquad (4)
@@ -327,7 +327,7 @@ Fonte: elaborado pelo autor (2026), com dados do IBGE ([2024?]a) e da ANEEL (202
 
 ### 6.6 Alternativas testadas
 
-A Tabela 8 reúne o que foi testado na última etapa, inclusive o que não ajudou. O ponto de partida tinha WAPE de 8,07% em 1 km e de 21,89% em 200 m. Métodos diferentes param perto do mesmo erro, sinal de que o limite está nos dados. O valor da última linha difere um pouco do resultado final porque, no teste, a rede foi treinada uma vez, e não três.
+A Tabela 8 reúne o que foi testado na última etapa, inclusive o que não ajudou. O ponto de partida tinha WAPE de 8,07% em 1 km e de 21,89% em 200 m. Métodos diferentes chegam quase ao mesmo erro, sinal de que o limite está nos dados. O valor da última linha difere um pouco do resultado final porque, no teste, a rede foi treinada uma vez, e não três.
 
 **Tabela 8 – Alternativas testadas na última etapa**
 
@@ -388,7 +388,7 @@ Fonte: elaborado pelo autor (2026), com dados do IBGE ([2024?]a) e da ANEEL (202
 ## 7 Limitações
 
 - **Prédios são subestimados.** Onde mais de 75% dos domicílios são apartamentos, o erro no total é de -16,2% nos municípios do aplicativo e de -15,2% na prova.
-- **O erro por célula é alto.** A posição da ligação é a do poste, e o Censo também tem imprecisão de coordenada. Use somas de 1 km² ou maiores.
+- **O erro por célula é alto.** A posição da ligação é a do poste, e as coordenadas do Censo também têm imprecisão. Use somas de 1 km² ou maiores.
 - **O resultado depende dos dados da distribuidora.** Sem a BDGD, resta o modelo só de satélite, com WAPE de 18,2% em 1 km na prova.
 - **A área rural é mais difícil.** Nela, o WAPE em 1 km foi de 27,6% na prova.
 - **O Censo 2010 envelhece.** O modelo o usa para reconhecer áreas antigas de prédios, e bairros novos não aparecem nele.
@@ -418,7 +418,7 @@ Cada etapa é um programa, executado nesta ordem (Quadro 4).
 | Ordem | Programa | O que faz |
 |---|---|---|
 | 1 | 01_obter_dados.py | Baixa as bases do IBGE e da ANEEL |
-| 2 | 02_extrair_construcoes.py | Lê os mapas de construções na nuvem e soma por célula |
+| 2 | 02_extrair_construcoes.py | Lê os mapas de construções na nuvem e soma os valores por célula |
 | 3 | 02b_somar_ligacoes.py | Soma as ligações de energia por célula |
 | 4 | 02c_repartir_ligacoes.py | Reparte as ligações pelas construções |
 | 5 | 03_preparar_base.py | Junta tudo em uma linha por célula |
