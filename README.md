@@ -1,7 +1,7 @@
 # Contagem de domicílios por satélite (piloto)
 
 Estima quantos domicílios há em cada quadrado de 200 m, a partir de imagens de satélite e das ligações de energia, e mostra a evolução de 2016 a 2025.
-Usa só dados públicos. Cliente-alvo: Sabesp, que lançou um [desafio sobre o tema](https://pitsjc.org.br/sabesp/) em 2026.
+Usa só dados públicos.
 
 ## Resultados
 
