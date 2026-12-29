@@ -50,16 +50,16 @@ with st.container(width=900):
 """)
 
     st.header("Perguntas comuns")
-    with st.expander("Se já existe o Censo, para que estimar?"):
-        st.write("O Censo é feito a cada dez anos ou mais. O modelo mostra o que mudou entre um e outro. O Censo 2022 serve para medir se o modelo é confiável.")
-    with st.expander("Posso usar para um endereço ou um quarteirão?"):
-        st.write("Não. O erro em um único quadrado é alto. Use somas de 1 km² ou maiores, como um bairro.")
-    with st.expander("Domicílio é o mesmo que ligação de energia?"):
-        st.write("Não. Um domicílio vago pode ter a ligação desligada, e um prédio pode ter ligações de áreas comuns. O modelo aprende a corrigir essas diferenças.")
-    with st.expander("Os anos de 2023 a 2025 são confiáveis?"):
-        st.write("São estimativas sem conferência, porque ainda não há outra contagem oficial. O método foi conferido com o crescimento de 2010 a 2022.")
-    with st.expander("Onde o modelo erra mais?"):
-        st.write("Em bairros de prédios, onde conta menos domicílios do que existem, e na área rural. Veja a página Limitações.")
+    st.subheader("Se já existe o Censo, para que estimar?")
+    st.write("O Censo é feito a cada dez anos ou mais. O modelo mostra o que mudou entre um e outro. O Censo 2022 serve para medir se o modelo é confiável.")
+    st.subheader("Posso usar para um endereço ou um quarteirão?")
+    st.write("Não. O erro em um único quadrado é alto. Use somas de 1 km² ou maiores, como um bairro.")
+    st.subheader("Domicílio é o mesmo que ligação de energia?")
+    st.write("Não. Um domicílio vago pode ter a ligação desligada, e um prédio pode ter ligações de áreas comuns. O modelo aprende a corrigir essas diferenças.")
+    st.subheader("Os anos de 2023 a 2025 são confiáveis?")
+    st.write("São estimativas sem conferência, porque ainda não há outra contagem oficial. O método foi conferido com o crescimento de 2010 a 2022.")
+    st.subheader("Onde o modelo erra mais?")
+    st.write("Em bairros de prédios, onde conta menos domicílios do que existem, e na área rural. Veja a página Limitações.")
 
     st.header("Para saber mais")
     st.page_link("paginas/metodo.py", label="Método, com as equações", icon=":material/account_tree:")

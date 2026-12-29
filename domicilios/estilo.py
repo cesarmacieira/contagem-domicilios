@@ -48,6 +48,9 @@ def aplicar():
   padding: 3px 10px; font-variant-numeric: tabular-nums; margin-bottom: 10px}}
 [data-testid="stMetric"] {{border-left: 3px solid {VERDE}; padding: 2px 0 2px 12px}}
 [data-testid="stMetricValue"] {{font-variant-numeric: tabular-nums; font-weight: 600}}
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-ficha) {{flex-wrap: wrap}}
+[data-testid="stColumn"]:has(.st-key-ficha) {{flex: 1 1 15rem; min-width: min(100%, 15rem)}}
+[data-testid="stColumn"]:has(.st-key-carta) {{flex: 3 1 23rem; min-width: min(100%, 23rem)}}
 .st-key-ficha {{background: #e9f1ef; border: 1px solid {TINTA}; padding: 18px 18px 20px}}
 .st-key-carta {{border: 1px solid {TINTA}; padding: 8px}}
 .st-key-indice {{position: sticky; top: 5rem; border-left: 3px solid {TELHA}; padding-left: 16px}}
@@ -57,15 +60,42 @@ def aplicar():
 [data-testid="stTable"] table {{border-top: 2px solid {TINTA}; border-bottom: 2px solid {TINTA}; font-variant-numeric: tabular-nums}}
 [data-testid="stTable"] thead th {{color: {TINTA} !important; font-weight: 600; border-bottom: 1px solid {TINTA} !important}}
 [data-testid="stTable"] th, [data-testid="stTable"] td {{border-left: 0 !important; border-right: 0 !important}}
-.legenda span {{white-space: nowrap; margin-right: 14px; font-size: .92rem}}
+.folha h1 {{text-wrap: balance; overflow-wrap: anywhere}}
+.legenda {{display: flex; flex-wrap: wrap; gap: 6px 14px}}
+.legenda span {{white-space: nowrap; font-size: .92rem}}
 .legenda i {{display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px}}
 .pista {{border-top: 4px solid var(--c); padding-top: 12px}}
 .pista b {{font-size: 1.15rem}} .pista p {{margin: 6px 0 0; line-height: 1.5}}
 @media (max-width: 760px) {{
-  [data-testid="stColumn"]:has(.st-key-ficha), [data-testid="stColumn"]:has(.st-key-indice) {{order: -1}}
+  .legenda {{display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr))}}
+  .folha .texto {{font-size: 1rem; line-height: 1.4; margin-top: 8px}}
+  [data-testid="stColumn"]:has(.st-key-indice) {{order: -1}}
   .st-key-indice {{position: static}}
   .folha, .folha.baixa {{padding: 20px 18px}} .folha > div {{max-width: 100%}} .folha::after {{opacity: .22; right: 0; width: 80%}}
 }}
+[data-testid="stTabs"] [role="tablist"] {{flex-wrap: wrap; row-gap: .25rem}}
+[data-testid="stTabs"] [role="tab"] {{min-height: 2.5rem}}
+@media (min-width: 769px) {{
+  [data-testid="stSidebar"] {{transition: none !important}}
+  [data-testid="stMainBlockContainer"] {{padding-inline: clamp(1.5rem, 3vw, 3rem)}}
+  [data-testid="stLayoutWrapper"]:has(> .st-key-atalhos), [data-testid="stLayoutWrapper"]:has(> .st-key-capitulos) {{display: none}}
+}}
+@media (max-width: 768px) {{
+  .st-key-atalhos {{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem;
+    border-bottom: 1px solid var(--st-border-color, #b9c5c6); padding-bottom: .5rem}}
+  .st-key-atalhos > div {{width: 100%}}
+  .st-key-atalhos p {{white-space: normal; overflow-wrap: anywhere}}
+  .st-key-atalhos a {{min-height: 2.5rem}}
+}}
+/* tela estreita: filtros antes do mapa e números em duas colunas */
+@media (max-width: 980px) {{
+  [data-testid="stColumn"]:has(.st-key-ficha) {{order: -1}}
+  .st-key-ficha {{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem}}
+  .st-key-ficha > :nth-child(-n+3) {{grid-column: 1 / -1}}
+  .st-key-ficha [data-testid="stMetricValue"] {{font-size: 1.6rem}}
+  .st-key-ficha [data-testid="stMetricLabel"] * {{white-space: normal; overflow: visible}}
+}}
+[data-testid="stSidebarNav"] a[aria-current="page"] {{font-weight: 600; box-shadow: inset 3px 0 var(--st-primary-color)}}
 </style>""")
 
 
@@ -74,7 +104,7 @@ def cabecalho(titulo, texto="", rotulo="", baixa=False):
     r = f'<p class="rotulo">{rotulo}</p>' if rotulo else ""
     t = f'<p class="texto">{texto}</p>' if texto else ""
     st.html(f'<div class="folha{" baixa" if baixa else ""}"><div>{r}<h1>{titulo}</h1>{t}</div></div>'
-            '<div class="regua"><span>Ao fundo: São José dos Campos, domicílios do Censo 2022 em quadrados de 400 m</span></div>')
+            '<div class="regua"><span>Ao fundo: São José dos Campos, domicílios do Censo 2022 em quadrados de 400&nbsp;m</span></div>')
 
 
 def legenda(faixas, rotulos):

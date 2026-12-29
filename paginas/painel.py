@@ -195,8 +195,8 @@ with qualidade:
                                 "Erro típico em 1 km², prova": pct(p[k]["quadrado_1km"]["wape"])} for n, k in (
         ("Só satélite", "so_satelite"), ("Só somar as ligações de energia", "so_ligacoes"), ("Modelos de árvores", "so_arvores"),
         ("Rede neural", "so_rede"), ("Média dos dois, versão final", "todas"))]), hide_index=True)
-    with st.expander("Tabela por cidade"):
-        st.dataframe(pd.DataFrame({"Cidade": q.Cidade, "Censo 2022": q.real.map(num), "Estimado": q.previsto.map(num),
-                                   "Erro só com satélite": [pct(antes["cidades"][n]["celula_200m"]["erro_total"], True) for n in q.Cidade],
-                                   "Erro atual": q.modelo.map(lambda x: pct(x, True)), "Erro típico em 1 km²": q.km.map(pct)}), hide_index=True)
+    st.subheader("Tabela por cidade")
+    st.dataframe(pd.DataFrame({"Cidade": q.Cidade, "Censo 2022": q.real.map(num), "Estimado": q.previsto.map(num),
+                               "Erro só com satélite": [pct(antes["cidades"][n]["celula_200m"]["erro_total"], True) for n in q.Cidade],
+                               "Erro atual": q.modelo.map(lambda x: pct(x, True)), "Erro típico em 1 km²": q.km.map(pct)}), hide_index=True)
     st.caption("As medidas usam só células inteiras dentro do município; por isso, os totais diferem um pouco dos números ao lado do mapa.")
