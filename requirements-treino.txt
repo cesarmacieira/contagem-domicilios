@@ -8,5 +8,7 @@ scikit-learn==1.10.0
 requests==2.34.2
 pytest==9.2.0
 scipy==1.18.1
+reportlab==5.2.0
+matplotlib==3.11.2
 # rede neural, com placa de vídeo: uv pip install torch --index-url https://download.pytorch.org/whl/cu130
 torch==2.14.1
