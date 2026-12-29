@@ -114,6 +114,8 @@ A série parte da contagem real do Censo 2022 e soma ou tira a mudança estimada
 | São José dos Campos | 255.801 | 281.246 | 290.017 | datas das ligações |
 | Taubaté | 118.462 | 132.952 | 138.370 | datas das ligações |
 
+App no ar: https://contagem-domicilios.streamlit.app
+
 ## Rodar o app
 
 Na pasta do projeto, com o ambiente compartilhado um nível acima:
