@@ -176,6 +176,8 @@ A regra simples, usada como comparação, multiplica as construções contadas p
 | [BDGD de 2022 a 2025](https://dadosabertos.aneel.gov.br/dataset/base-de-dados-geografica-da-distribuidora-bdgd), ANEEL | Ligações de energia por poste e transformador | ODbL 1.0: uso comercial permitido, com crédito. Uma base derivada que se torne pública deve manter a mesma licença |
 | [Malha de setores do Censo 2022](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/), IBGE | Limites e área urbana ou rural | Arquivos públicos do IBGE; cite a fonte |
 
+As estimativas em `modelos/celulas.parquet` derivam da BDGD e são distribuídas sob a [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
 O mapa de fundo é o [OpenFreeMap](https://openfreemap.org/), com dados do OpenStreetMap. Ele permite uso comercial sem chave e exige os créditos, que já aparecem no mapa. Não há garantia de disponibilidade: para um contrato com nível de serviço, hospede os mapas ou contrate um provedor.
 O CNEFE traz endereços. O app publica só somas por célula, mas uma célula rural pode ter um único domicílio.
 
@@ -184,4 +186,4 @@ O CNEFE traz endereços. O app publica só somas por célula, mas uma célula ru
 1. Suba esta pasta para um repositório no GitHub. O `.gitignore` já deixa de fora os dados brutos.
 2. Em share.streamlit.io, entre com a conta do GitHub dona do repositório e clique em **Create app**.
 3. Escolha o repositório, o ramo `main` e o arquivo `app.py`. Em **Advanced settings**, escolha Python 3.12. O app não usa segredos.
-4. O app de um repositório privado começa privado. Em **Share**, convide pessoas por e-mail ou torne o app público.
+4. O app de um repositório público fica aberto a qualquer pessoa com o link.
