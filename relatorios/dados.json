@@ -1,0 +1,727 @@
+{
+  "São José dos Campos": {
+    "domicilios_cnefe": 281931,
+    "com_coordenada_propria": 281246,
+    "nas_celulas": 281246,
+    "Rural": {
+      "celulas": 22213,
+      "area_com_mapa": 1.0,
+      "domicilios": 10116,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 5246,
+      "area_com_mapa": 1.0,
+      "domicilios": 271058,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Taubaté": {
+    "domicilios_cnefe": 133046,
+    "com_coordenada_propria": 132953,
+    "nas_celulas": 132952,
+    "Rural": {
+      "celulas": 12671,
+      "area_com_mapa": 1.0,
+      "domicilios": 3876,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2950,
+      "area_com_mapa": 1.0,
+      "domicilios": 128929,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Caçapava": {
+    "domicilios_cnefe": 40071,
+    "com_coordenada_propria": 40006,
+    "nas_celulas": 40000,
+    "Rural": {
+      "celulas": 8002,
+      "area_com_mapa": 1.0,
+      "domicilios": 3331,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1209,
+      "area_com_mapa": 1.0,
+      "domicilios": 36653,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Pindamonhangaba": {
+    "domicilios_cnefe": 68298,
+    "com_coordenada_propria": 68240,
+    "nas_celulas": 68240,
+    "Rural": {
+      "celulas": 16518,
+      "area_com_mapa": 1.0,
+      "domicilios": 5864,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1742,
+      "area_com_mapa": 1.0,
+      "domicilios": 62355,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Caraguatatuba": {
+    "domicilios_cnefe": 85271,
+    "com_coordenada_propria": 85236,
+    "nas_celulas": 85234,
+    "Rural": {
+      "celulas": 10846,
+      "area_com_mapa": 1.0,
+      "domicilios": 2080,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1279,
+      "area_com_mapa": 1.0,
+      "domicilios": 82948,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Bragança Paulista": {
+    "domicilios_cnefe": 76636,
+    "com_coordenada_propria": 76577,
+    "nas_celulas": 76576,
+    "Rural": {
+      "celulas": 10138,
+      "area_com_mapa": 1.0,
+      "domicilios": 8703,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2499,
+      "area_com_mapa": 1.0,
+      "domicilios": 67816,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Cotia": {
+    "domicilios_cnefe": 119219,
+    "com_coordenada_propria": 118183,
+    "nas_celulas": 118179,
+    "Rural": {
+      "celulas": 5086,
+      "area_com_mapa": 1.0,
+      "domicilios": 6655,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 3028,
+      "area_com_mapa": 1.0,
+      "domicilios": 110742,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Ibiúna": {
+    "domicilios_cnefe": 47183,
+    "com_coordenada_propria": 47177,
+    "nas_celulas": 47175,
+    "Rural": {
+      "celulas": 23383,
+      "area_com_mapa": 1.0,
+      "domicilios": 18023,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2527,
+      "area_com_mapa": 1.0,
+      "domicilios": 29057,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Franca": {
+    "domicilios_cnefe": 151059,
+    "com_coordenada_propria": 150628,
+    "nas_celulas": 150628,
+    "Rural": {
+      "celulas": 12682,
+      "area_com_mapa": 1.0,
+      "domicilios": 5929,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2471,
+      "area_com_mapa": 1.0,
+      "domicilios": 144658,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Registro": {
+    "domicilios_cnefe": 25712,
+    "com_coordenada_propria": 25706,
+    "nas_celulas": 25705,
+    "Rural": {
+      "celulas": 17425,
+      "area_com_mapa": 1.0,
+      "domicilios": 4519,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 647,
+      "area_com_mapa": 1.0,
+      "domicilios": 21149,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Santos": {
+    "domicilios_cnefe": 208507,
+    "com_coordenada_propria": 206837,
+    "nas_celulas": 206801,
+    "Rural": {
+      "celulas": 5294,
+      "area_com_mapa": 1.0,
+      "domicilios": 311,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1215,
+      "area_com_mapa": 1.0,
+      "domicilios": 204057,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Praia Grande": {
+    "domicilios_cnefe": 257261,
+    "com_coordenada_propria": 256995,
+    "nas_celulas": 256995,
+    "Rural": {
+      "celulas": 2579,
+      "area_com_mapa": 1.0,
+      "domicilios": 2432,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1164,
+      "area_com_mapa": 1.0,
+      "domicilios": 254563,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Guaruja": {
+    "domicilios_cnefe": 160283,
+    "com_coordenada_propria": 159114,
+    "nas_celulas": 159114,
+    "Rural": {
+      "celulas": 2005,
+      "area_com_mapa": 1.0,
+      "domicilios": 4980,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1441,
+      "area_com_mapa": 1.0,
+      "domicilios": 153618,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Santo Andre": {
+    "domicilios_cnefe": 322621,
+    "com_coordenada_propria": 321600,
+    "nas_celulas": 321595,
+    "Rural": {
+      "celulas": 2366,
+      "area_com_mapa": 1.0,
+      "domicilios": 2174,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1865,
+      "area_com_mapa": 1.0,
+      "domicilios": 316002,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Sao Bernardo Do Campo": {
+    "domicilios_cnefe": 333176,
+    "com_coordenada_propria": 327409,
+    "nas_celulas": 327407,
+    "Rural": {
+      "celulas": 5679,
+      "area_com_mapa": 1.0,
+      "domicilios": 4792,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2824,
+      "area_com_mapa": 1.0,
+      "domicilios": 318953,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Osasco": {
+    "domicilios_cnefe": 289791,
+    "com_coordenada_propria": 287828,
+    "nas_celulas": 287822,
+    "Rural": {
+      "celulas": 61,
+      "area_com_mapa": 1.0,
+      "domicilios": 154,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1548,
+      "area_com_mapa": 1.0,
+      "domicilios": 285555,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Barueri": {
+    "domicilios_cnefe": 124040,
+    "com_coordenada_propria": 121034,
+    "nas_celulas": 121023,
+    "Rural": {
+      "celulas": 272,
+      "area_com_mapa": 1.0,
+      "domicilios": 570,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1375,
+      "area_com_mapa": 1.0,
+      "domicilios": 118864,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Taboao Da Serra": {
+    "domicilios_cnefe": 111492,
+    "com_coordenada_propria": 109897,
+    "nas_celulas": 109894,
+    "Urbana": {
+      "celulas": 504,
+      "area_com_mapa": 1.0,
+      "domicilios": 107119,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Guarulhos": {
+    "domicilios_cnefe": 514984,
+    "com_coordenada_propria": 511789,
+    "nas_celulas": 511789,
+    "Rural": {
+      "celulas": 3079,
+      "area_com_mapa": 1.0,
+      "domicilios": 2154,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 4881,
+      "area_com_mapa": 1.0,
+      "domicilios": 508383,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Sao Paulo": {
+    "domicilios_cnefe": 4992162,
+    "com_coordenada_propria": 4950021,
+    "nas_celulas": 4950003,
+    "Rural": {
+      "celulas": 11392,
+      "area_com_mapa": 1.0,
+      "domicilios": 21963,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 25242,
+      "area_com_mapa": 1.0,
+      "domicilios": 4910920,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Campinas": {
+    "domicilios_cnefe": 501383,
+    "com_coordenada_propria": 500199,
+    "nas_celulas": 500179,
+    "Rural": {
+      "celulas": 11057,
+      "area_com_mapa": 1.0,
+      "domicilios": 9511,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 8810,
+      "area_com_mapa": 1.0,
+      "domicilios": 489754,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Sorocaba": {
+    "domicilios_cnefe": 307124,
+    "com_coordenada_propria": 306526,
+    "nas_celulas": 306523,
+    "Rural": {
+      "celulas": 6028,
+      "area_com_mapa": 1.0,
+      "domicilios": 6821,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 5229,
+      "area_com_mapa": 1.0,
+      "domicilios": 298804,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Ribeirao Preto": {
+    "domicilios_cnefe": 321604,
+    "com_coordenada_propria": 319602,
+    "nas_celulas": 319602,
+    "Rural": {
+      "celulas": 11194,
+      "area_com_mapa": 1.0,
+      "domicilios": 5563,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 5099,
+      "area_com_mapa": 1.0,
+      "domicilios": 314039,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Mogi Das Cruzes": {
+    "domicilios_cnefe": 185993,
+    "com_coordenada_propria": 185648,
+    "nas_celulas": 185648,
+    "Rural": {
+      "celulas": 14235,
+      "area_com_mapa": 1.0,
+      "domicilios": 16748,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 3088,
+      "area_com_mapa": 1.0,
+      "domicilios": 168515,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Suzano": {
+    "domicilios_cnefe": 122640,
+    "com_coordenada_propria": 122235,
+    "nas_celulas": 122233,
+    "Rural": {
+      "celulas": 2458,
+      "area_com_mapa": 1.0,
+      "domicilios": 3347,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2465,
+      "area_com_mapa": 1.0,
+      "domicilios": 118457,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Itu": {
+    "domicilios_cnefe": 73821,
+    "com_coordenada_propria": 73567,
+    "nas_celulas": 73566,
+    "Rural": {
+      "celulas": 13970,
+      "area_com_mapa": 1.0,
+      "domicilios": 6255,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2055,
+      "area_com_mapa": 1.0,
+      "domicilios": 67246,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Guaratingueta": {
+    "domicilios_cnefe": 51000,
+    "com_coordenada_propria": 50978,
+    "nas_celulas": 50977,
+    "Rural": {
+      "celulas": 17580,
+      "area_com_mapa": 1.0,
+      "domicilios": 4090,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1220,
+      "area_com_mapa": 1.0,
+      "domicilios": 46837,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Sao Sebastiao": {
+    "domicilios_cnefe": 53591,
+    "com_coordenada_propria": 53491,
+    "nas_celulas": 53491,
+    "Rural": {
+      "celulas": 8362,
+      "area_com_mapa": 1.0,
+      "domicilios": 2399,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1689,
+      "area_com_mapa": 1.0,
+      "domicilios": 50596,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Bertioga": {
+    "domicilios_cnefe": 61182,
+    "com_coordenada_propria": 60966,
+    "nas_celulas": 60966,
+    "Rural": {
+      "celulas": 10897,
+      "area_com_mapa": 1.0,
+      "domicilios": 2096,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1306,
+      "area_com_mapa": 1.0,
+      "domicilios": 58850,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Itanhaem": {
+    "domicilios_cnefe": 92944,
+    "com_coordenada_propria": 92522,
+    "nas_celulas": 92520,
+    "Rural": {
+      "celulas": 12319,
+      "area_com_mapa": 1.0,
+      "domicilios": 1653,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2737,
+      "area_com_mapa": 1.0,
+      "domicilios": 90653,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Peruibe": {
+    "domicilios_cnefe": 53051,
+    "com_coordenada_propria": 52986,
+    "nas_celulas": 52985,
+    "Rural": {
+      "celulas": 6590,
+      "area_com_mapa": 1.0,
+      "domicilios": 1606,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1560,
+      "area_com_mapa": 1.0,
+      "domicilios": 51230,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Mongagua": {
+    "domicilios_cnefe": 55694,
+    "com_coordenada_propria": 55649,
+    "nas_celulas": 55649,
+    "Rural": {
+      "celulas": 2797,
+      "area_com_mapa": 1.0,
+      "domicilios": 619,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 768,
+      "area_com_mapa": 1.0,
+      "domicilios": 54793,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Piedade": {
+    "domicilios_cnefe": 26979,
+    "com_coordenada_propria": 26971,
+    "nas_celulas": 26970,
+    "Rural": {
+      "celulas": 17916,
+      "area_com_mapa": 1.0,
+      "domicilios": 14203,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 669,
+      "area_com_mapa": 1.0,
+      "domicilios": 12669,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Mairipora": {
+    "domicilios_cnefe": 45364,
+    "com_coordenada_propria": 45268,
+    "nas_celulas": 45268,
+    "Rural": {
+      "celulas": 5585,
+      "area_com_mapa": 1.0,
+      "domicilios": 7556,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2364,
+      "area_com_mapa": 1.0,
+      "domicilios": 37431,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Itapecerica Da Serra": {
+    "domicilios_cnefe": 65078,
+    "com_coordenada_propria": 64947,
+    "nas_celulas": 64947,
+    "Rural": {
+      "celulas": 2415,
+      "area_com_mapa": 1.0,
+      "domicilios": 6069,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 1327,
+      "area_com_mapa": 1.0,
+      "domicilios": 57723,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Iguape": {
+    "domicilios_cnefe": 18032,
+    "com_coordenada_propria": 18030,
+    "nas_celulas": 18030,
+    "Rural": {
+      "celulas": 48245,
+      "area_com_mapa": 1.0,
+      "domicilios": 5449,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 446,
+      "area_com_mapa": 1.0,
+      "domicilios": 12325,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Serra Negra": {
+    "domicilios_cnefe": 16507,
+    "com_coordenada_propria": 16401,
+    "nas_celulas": 16399,
+    "Rural": {
+      "celulas": 4658,
+      "area_com_mapa": 1.0,
+      "domicilios": 3127,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 444,
+      "area_com_mapa": 1.0,
+      "domicilios": 13259,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Jundiaí": {
+    "domicilios_cnefe": 183335,
+    "com_coordenada_propria": 183042,
+    "nas_celulas": 183041,
+    "Rural": {
+      "celulas": 6725,
+      "area_com_mapa": 1.0,
+      "domicilios": 6952,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 4047,
+      "area_com_mapa": 1.0,
+      "domicilios": 175633,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Atibaia": {
+    "domicilios_cnefe": 73872,
+    "com_coordenada_propria": 73812,
+    "nas_celulas": 73812,
+    "Rural": {
+      "celulas": 9582,
+      "area_com_mapa": 1.0,
+      "domicilios": 10171,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2364,
+      "area_com_mapa": 1.0,
+      "domicilios": 63383,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Ubatuba": {
+    "domicilios_cnefe": 79172,
+    "com_coordenada_propria": 79077,
+    "nas_celulas": 79077,
+    "Rural": {
+      "celulas": 16008,
+      "area_com_mapa": 0.52,
+      "domicilios": 4990,
+      "domicilios_com_mapa": 0.543
+    },
+    "Urbana": {
+      "celulas": 1683,
+      "area_com_mapa": 0.981,
+      "domicilios": 73633,
+      "domicilios_com_mapa": 0.992
+    }
+  },
+  "Jacareí": {
+    "domicilios_cnefe": 99957,
+    "com_coordenada_propria": 99926,
+    "nas_celulas": 99924,
+    "Rural": {
+      "celulas": 9215,
+      "area_com_mapa": 1.0,
+      "domicilios": 6366,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2065,
+      "area_com_mapa": 1.0,
+      "domicilios": 93466,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "São Roque": {
+    "domicilios_cnefe": 37326,
+    "com_coordenada_propria": 37295,
+    "nas_celulas": 37290,
+    "Rural": {
+      "celulas": 5159,
+      "area_com_mapa": 1.0,
+      "domicilios": 5245,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2516,
+      "area_com_mapa": 1.0,
+      "domicilios": 31905,
+      "domicilios_com_mapa": 1.0
+    }
+  },
+  "Limeira": {
+    "domicilios_cnefe": 124174,
+    "com_coordenada_propria": 121634,
+    "nas_celulas": 121633,
+    "Rural": {
+      "celulas": 11981,
+      "area_com_mapa": 1.0,
+      "domicilios": 6305,
+      "domicilios_com_mapa": 1.0
+    },
+    "Urbana": {
+      "celulas": 2551,
+      "area_com_mapa": 1.0,
+      "domicilios": 115294,
+      "domicilios_com_mapa": 1.0
+    }
+  }
+}

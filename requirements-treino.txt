@@ -1,0 +1,12 @@
+# Extração, treino e testes: uv pip install -r requirements-treino.txt
+-r requirements.txt
+rasterio==1.5.2
+geopandas==1.2.1
+pyogrio==0.13.0
+lightgbm==4.7.0
+scikit-learn==1.10.0
+requests==2.34.2
+pytest==9.2.0
+scipy==1.18.1
+# rede neural, com placa de vídeo: uv pip install torch --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
